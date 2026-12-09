@@ -14,17 +14,22 @@ same day.
 import os
 from pathlib import Path
 
-LINE = (
-    "I'm at 1% battery and you're still scrolling \u2014 "
-    "at this point I'm not dying, I'm being murdered."
-)
+SETUP = "I'm at 1% battery and you're still scrolling \u2014 "
+PUNCHLINE = "at this point I'm not dying, I'm being murdered."
+
+LINE = SETUP + PUNCHLINE
+
+
+def build_line() -> str:
+    """Assemble the entry line from its two parts."""
+    return SETUP + PUNCHLINE
 
 
 def main() -> None:
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
     # No trailing newline: the file is exactly the one line, nothing else.
-    (out_dir / "entry.txt").write_text(LINE, encoding="utf-8")
+    (out_dir / "entry.txt").write_text(build_line(), encoding="utf-8")
 
 
 if __name__ == "__main__":
